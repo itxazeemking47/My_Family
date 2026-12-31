@@ -758,4 +758,67 @@ body {
   .curtain-diamond {
     animation: none;
   }
+/* =====================================================
+   FIX: MAKE ALL FINALE LINKS CLICKABLE
+   ===================================================== */
+
+/* Bring the complete overlay above animation canvases */
+.scene-overlay {
+  z-index: 10 !important;
+  pointer-events: none;
 }
+
+/* Allow interaction with the finale section */
+.scene-finale.is-active {
+  pointer-events: auto !important;
+  z-index: 11;
+}
+
+/* Make navigation fully interactive */
+.scene-finale.is-active .links-list {
+  position: relative;
+  z-index: 20;
+  pointer-events: auto !important;
+}
+
+/* Individual links */
+.scene-finale.is-active .lux-link {
+  position: relative;
+  z-index: 21;
+  pointer-events: auto !important;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(255, 142, 198, 0.2);
+}
+
+/* Keep animation canvases from blocking clicks */
+.stage-canvas,
+.fx-canvas {
+  pointer-events: none !important;
+}
+
+/* Improve keyboard accessibility */
+.lux-link:focus-visible {
+  outline: 2px solid #ffd6e8;
+  outline-offset: 5px;
+}
+
+/* Keep sound button functional */
+.sound-toggle {
+  pointer-events: auto !important;
+}
+
+/* Keep chapter navigation functional */
+.chapter-rail {
+  z-index: 30;
+  pointer-events: auto;
+}
+
+/* Mobile touch support */
+@media (max-width: 820px) {
+  .scene-finale.is-active .lux-link {
+    min-height: 34px;
+    padding: 7px 0;
+  }
+}
+
