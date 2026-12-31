@@ -1,405 +1,496 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Private Love Portal | Only for my Dear Wifey 😘</title>
-    <!-- Tailwind CSS Engine -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --gold: #d4af37;
-            --gold-glow: rgba(212, 175, 55, 0.5);
-            --deep-pink: #ff1493;
-            --velvet-black: #05050a;
-            --glass: rgba(15, 15, 25, 0.75);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070514" />
+  <title>Private Portal</title>
 
-        body {
-            background-color: var(--velvet-black);
-            color: white;
-            font-family: 'Quicksand', sans-serif;
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow-x: hidden;
-        }
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@200;300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-night: #060412;
+      --sakura-soft: #ffd6e8;
+      --sakura-pink: #ff8ec6;
+      --moon-gold: #ffe2b3;
+      --text-main: rgba(255, 250, 254, 0.96);
+      --text-soft: rgba(244, 224, 240, 0.84);
+      --shadow-depth:
+        0 2px 14px rgba(4, 2, 14, 0.94),
+        0 6px 34px rgba(5, 3, 18, 0.9),
+        0 0 28px rgba(255, 102, 178, 0.24);
+    }
 
-        h1, h2, h3 {
-            font-family: 'Cinzel Decorative', cursive;
-        }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* Ambient Background Color Pools */
-        .ambient-glow {
-            position: absolute;
-            width: 600px;
-            height: 600px;
-            border-radius: 50%;
-            filter: blur(140px);
-            z-index: 1; /* Keeping background elements below interactive layer */
-            opacity: 0.25;
-            pointer-events: none;
-            animation: pulse 8s infinite alternate ease-in-out;
-        }
+    html, body {
+      height: 100%;
+      background: var(--bg-night);
+      color: var(--text-main);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
 
-        .glow-gold {
-            background: radial-gradient(circle, var(--gold), transparent);
-            top: -10%;
-            left: -10%;
-        }
+    .stage {
+      position: fixed;
+      inset: 0;
+      perspective: 1200px;
+      overflow: hidden;
+      transition: opacity 0.7s ease;
+    }
 
-        .glow-magenta {
-            background: radial-gradient(circle, #ff00ff, transparent);
-            bottom: -10%;
-            right: -10%;
-            animation-delay: -4s;
-        }
+    .stage.is-leaving {
+      opacity: 0;
+    }
 
-        @keyframes pulse {
-            0% { transform: scale(1); opacity: 0.2; }
-            100% { transform: scale(1.1); opacity: 0.35; }
-        }
+    .bg-frame {
+      position: absolute;
+      inset: -2%;
+      width: 104%;
+      height: 104%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.86) saturate(1.08);
+      transform: scale(1.03);
+      transition: transform 0.25s ease-out;
+      z-index: 1;
+    }
 
-        /* Dynamic Particle Canvas underneath interaction */
-        #particle-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 2;
-            pointer-events: none;
-        }
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(6, 4, 18, 0.12) 35%, rgba(6, 4, 18, 0.65) 100%),
+        linear-gradient(90deg, rgba(6, 4, 18, 0.64) 0%, rgba(6, 4, 18, 0.28) 44%, rgba(6, 4, 18, 0.06) 76%);
+    }
 
-        /* Core UI Container Layer */
-        .main-wrapper {
-            position: relative;
-            z-index: 10; /* Brought explicitly forward so touch/mouse clicks register instantly */
-            width: 100%;
-            max-width: 28rem; 
-            padding: 1rem;
-        }
+    #fxCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
 
-        /* Premium Glass Container */
-        .glass-card {
-            background: var(--glass);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 20px var(--gold-glow);
-            transition: all 0.3s ease;
-        }
+    .top-float {
+      position: absolute;
+      top: clamp(18px, 3vh, 34px);
+      left: clamp(22px, 5vw, 72px);
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.72rem;
+      font-weight: 300;
+      letter-spacing: 0.34em;
+      color: rgba(255, 224, 240, 0.86);
+      text-shadow: var(--shadow-depth);
+    }
 
-        .glass-card:hover {
-            border-color: rgba(212, 175, 55, 0.5);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px var(--gold-glow);
-        }
+    .crystal-gem {
+      color: var(--sakura-pink);
+      font-size: 0.9rem;
+      text-shadow: 0 0 14px rgba(255, 118, 186, 0.9);
+    }
 
-        /* Royal Input Box Fixed */
-        .royal-input {
-            background: rgba(255, 255, 255, 0.06) !important;
-            border: 1px solid rgba(212, 175, 55, 0.3) !important;
-            color: #ffffff !important;
-            transition: all 0.3s ease !important;
-            pointer-events: auto !important; /* Explicitly forces element typing authorization */
-        }
+    /* Slim, luxury, banner-free 3D login block */
+    .gate-wrap {
+      position: absolute;
+      left: clamp(24px, 6vw, 92px);
+      top: 50%;
+      transform: translate3d(0, -50%, 0);
+      max-width: min(420px, 86vw);
+      z-index: 5;
+      transform-style: preserve-3d;
+    }
 
-        .royal-input:focus {
-            outline: none !important;
-            border-color: var(--gold) !important;
-            box-shadow: 0 0 15px var(--gold-glow) !important;
-            background: rgba(255, 255, 255, 0.1) !important;
-        }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.68rem;
+      font-weight: 300;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--moon-gold);
+      text-shadow: var(--shadow-depth);
+      margin-bottom: 0.85rem;
+    }
 
-        /* Metallic Gold Gradient Button */
-        .gold-btn {
-            background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fcf6ba, #aa771c);
-            background-size: 300% 300%;
-            color: #111111;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-            animation: goldShine 4s infinite linear;
-        }
+    .kicker-gem {
+      color: var(--sakura-pink);
+    }
 
-        @keyframes goldShine {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+    .gate-title {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 300;
+      font-size: clamp(2.45rem, 5vw, 4.1rem);
+      line-height: 1.03;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+      text-shadow:
+        0 4px 28px rgba(4, 2, 16, 0.95),
+        0 0 42px rgba(255, 118, 186, 0.32);
+    }
 
-        .gold-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5), 0 0 20px var(--gold-glow);
-        }
+    .title-script {
+      display: inline-block;
+      font-family: "Great Vibes", cursive;
+      font-weight: 400;
+      font-size: 1.18em;
+      background: linear-gradient(125deg, #ffffff 10%, #ffc7e3 52%, #ffe3b8 92%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 22px rgba(255, 102, 178, 0.45));
+      padding-right: 0.14em;
+    }
 
-        /* Decorative icon animations */
-        .heart-float {
-            animation: floatHeart 3s infinite ease-in-out;
-            filter: drop-shadow(0 0 8px var(--gold));
-        }
+    .hairline {
+      width: 68px;
+      height: 1px;
+      margin: 1.15rem 0;
+      background: linear-gradient(90deg, rgba(255, 142, 198, 0.9), rgba(255, 226, 179, 0.3), transparent);
+    }
 
-        @keyframes floatHeart {
-            0%, 100% { transform: translateY(0) scale(1); }
-            50% { transform: translateY(-8px) scale(1.05); }
-        }
+    .slim-copy {
+      font-size: clamp(0.86rem, 1.15vw, 0.98rem);
+      font-weight: 300;
+      line-height: 1.75;
+      letter-spacing: 0.03em;
+      color: var(--text-soft);
+      text-shadow: var(--shadow-depth);
+    }
 
-        /* Input error shake handler */
-        @keyframes shakeAction {
-            0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-8px); }
-            40%, 80% { transform: translateX(8px); }
-        }
+    .gate-form {
+      margin-top: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
 
-        .shake-error {
-            animation: shakeAction 0.4s ease-in-out both;
-            border-color: #ff3333 !important;
-            box-shadow: 0 0 20px rgba(255, 51, 51, 0.4) !important;
-        }
+    .key-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 198, 228, 0.38);
+      padding: 0.65rem 0.1rem;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-shadow: var(--shadow-depth);
+      outline: none;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
 
-        /* Screen interactive custom mouse sparkle */
-        .cursor-sparkle {
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            animation: sparkleFade 0.7s forwards ease-out;
-        }
+    .key-input::placeholder {
+      color: rgba(255, 214, 236, 0.55);
+      letter-spacing: 0.18em;
+    }
 
-        @keyframes sparkleFade {
-            0% { transform: scale(1); opacity: 1; }
-            100% { transform: scale(0); opacity: 0; }
-        }
+    .key-input:focus {
+      border-bottom-color: var(--sakura-pink);
+      box-shadow: 0 6px 18px -10px rgba(255, 118, 186, 0.85);
+    }
 
-        /* Success loading overlay architecture */
-        .loader-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--velvet-black);
-            z-index: 999; /* Higher layer index to sit dynamically on top */
-            display: none;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            transition: opacity 0.5s ease-out;
-        }
-        
-        .pulse-heart-big {
-            animation: beatHeart 0.5s infinite alternate ease-in-out;
-        }
+    .key-input.shake {
+      border-bottom-color: #ff6b8b;
+      animation: shake 0.4s ease-in-out;
+    }
 
-        @keyframes beatHeart {
-            from { transform: scale(1); }
-            to { transform: scale(1.25); }
-        }
-    </style>
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25%, 75% { transform: translateX(-7px); }
+      50% { transform: translateX(7px); }
+    }
+
+    .unlock-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .unlock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: transparent;
+      border: none;
+      padding: 0.35rem 0;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 300;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      text-shadow: var(--shadow-depth);
+      cursor: pointer;
+      transition: color 0.3s ease, letter-spacing 0.3s ease, transform 0.3s ease;
+    }
+
+    .unlock-btn:hover {
+      color: var(--sakura-soft);
+      letter-spacing: 0.34em;
+      transform: translateX(4px);
+    }
+
+    .btn-arrow {
+      color: var(--sakura-pink);
+    }
+
+    .error-msg {
+      font-size: 0.75rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: #ff9ec2;
+      text-shadow: var(--shadow-depth);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .error-msg.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 820px) {
+      .stage::before {
+        background: linear-gradient(0deg, rgba(6, 4, 18, 0.82) 0%, rgba(6, 4, 18, 0.42) 48%, rgba(6, 4, 18, 0.1) 80%);
+      }
+
+      .gate-wrap {
+        left: 22px;
+        right: 22px;
+        top: auto;
+        bottom: 10vh;
+        transform: none;
+        max-width: calc(100vw - 44px);
+      }
+    }
+  </style>
 </head>
 <body>
+  <div id="stage" class="stage">
+    <img id="bgFrame" class="bg-frame" src="frames/frame-001.jpg" alt="" />
+    <canvas id="fxCanvas"></canvas>
 
-    <!-- Visual Layer Elements -->
-    <canvas id="particle-canvas"></canvas>
-    <div class="ambient-glow glow-gold"></div>
-    <div class="ambient-glow glow-magenta"></div>
+    <header class="top-float">
+      <span class="crystal-gem">◈</span>
+      <span>PRIVATE PORTAL</span>
+    </header>
 
-    <!-- Hidden Success Loader Overlay -->
-    <div id="loader" class="loader-overlay">
-        <div class="pulse-heart-big text-7xl mb-5">💖</div>
-        <h2 class="text-2xl md:text-3xl text-[#ffd369] font-bold tracking-widest text-center uppercase px-5">
-            CONGRATULATIONS PRINCESS!
-        </h2>
-        <p class="text-pink-300 mt-3 text-base md:text-lg font-medium text-center px-5">
-            Wait a second... My Love is Loading ❤️
-        </p>
-    </div>
+    <main id="gateWrap" class="gate-wrap">
+      <p class="kicker">
+        <span class="kicker-gem">✦</span>
+        <span>LOCKED SANCTUARY</span>
+      </p>
+      <h1 class="gate-title">
+        Private <span class="title-script">Access</span>
+      </h1>
+      <div class="hairline"></div>
+      <p class="slim-copy">
+        Enter the secret key to step inside.<br />
+        Only those who know it can see what awaits.
+      </p>
 
-    <!-- Front UI Layer Container -->
-    <div class="main-wrapper">
-        <main id="auth-card" class="glass-card w-full rounded-3xl p-8 text-center">
-            
-            <!-- Context Header Block -->
-            <div class="mb-6">
-                <div class="heart-float inline-block text-5xl mb-3 text-[#ffd369]">
-                    <i class="fas fa-heart"></i>
-                </div>
-                <h1 class="text-3xl text-white tracking-wide font-bold">
-                    For my <span class="text-[#ffd369]">Pagal</span>
-                </h1>
-                <p class="text-gray-200 mt-3 font-medium text-sm leading-relaxed">
-                    oh meri jaan ke tote,<br>pareshan na huwa karo ✨<br>Main hu na
-                </p>
-            </div>
+      <form id="gateForm" class="gate-form" autocomplete="off">
+        <input
+          id="secretKey"
+          class="key-input"
+          type="password"
+          placeholder="Enter secret key…"
+          aria-label="Secret key"
+          autofocus
+        />
+        <div class="unlock-row">
+          <button type="submit" class="unlock-btn">
+            <span>Unlock</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <span id="errorMsg" class="error-msg">Invalid key</span>
+        </div>
+      </form>
+    </main>
+  </div>
 
-            <!-- Operational Elements -->
-            <div class="space-y-5">
-                <div class="relative">
-                    <!-- Text field explicitly accessible -->
-                    <input 
-                        type="password" 
-                        id="portal-password" 
-                        placeholder="Kon ho aap...? 🔑"
-                        class="royal-input w-full px-5 py-4 rounded-xl text-center text-lg placeholder-gray-400 font-medium"
-                        autocomplete="off"
-                    >
-                    <div id="error-msg" class="text-pink-400 text-sm mt-3 opacity-0 h-0 overflow-hidden transition-all duration-300 font-medium">
-                        <!-- Custom Error Injection -->
-                    </div>
-                </div>
+  <script>
+    (() => {
+      const form = document.getElementById("gateForm");
+      const input = document.getElementById("secretKey");
+      const errorMsg = document.getElementById("errorMsg");
+      const stage = document.getElementById("stage");
+      const bgFrame = document.getElementById("bgFrame");
+      const gateWrap = document.getElementById("gateWrap");
 
-                <button 
-                    onclick="validateGate()" 
-                    class="gold-btn w-full py-4 rounded-xl shadow-lg cursor-pointer flex items-center justify-center gap-2"
-                >
-                    <span>Unlock Our Love</span> 🔐
-                </button>
-            </div>
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = input.value.trim().toLowerCase();
+        if (val === "azeemkinoor") {
+          sessionStorage.setItem("accessGranted", "true");
+          stage.classList.add("is-leaving");
+          setTimeout(() => {
+            window.location.replace("home.html");
+          }, 680);
+        } else {
+          input.classList.remove("shake");
+          void input.offsetWidth;
+          input.classList.add("shake");
+          errorMsg.classList.add("show");
+          input.select();
+        }
+      });
 
-            <!-- Emotional Text Note -->
-            <div class="mt-6 text-xs text-gray-300 leading-relaxed font-medium">
-                muje pata he acha nahi bina ❤️<br>par dill se bnaya he.
-            </div>
+      input.addEventListener("input", () => {
+        errorMsg.classList.remove("show");
+      });
 
-            <!-- Portal Footer Tracking -->
-            <footer class="mt-8 text-[9px] text-gray-500 uppercase tracking-[3px]">
-                &copy; 2024 Azeem Ki Noor • Secure Gate
-            </footer>
-        </main>
-    </div>
+      // Live falling blossoms + 3D crystals
+      const canvas = document.getElementById("fxCanvas");
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0, dpr = 1;
+      let mx = 0, my = 0, smx = 0, smy = 0;
 
-    <script>
-        // --- Canvas Particle Animation Background Engine ---
-        const canvas = document.getElementById('particle-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.width = Math.floor(window.innerWidth * dpr);
+        h = canvas.height = Math.floor(window.innerHeight * dpr);
+      }
+      window.addEventListener("resize", resize, { passive: true });
+      resize();
 
-        function initCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+      window.addEventListener("pointermove", (e) => {
+        mx = (e.clientX / window.innerWidth - 0.5) * 2;
+        my = (e.clientY / window.innerHeight - 0.5) * 2;
+      }, { passive: true });
+
+      const VERTS = [
+        [0, -1.5, 0], [0.6, -0.25, 0], [0.3, -0.25, 0.52], [-0.3, -0.25, 0.52],
+        [-0.6, -0.25, 0], [-0.3, -0.25, -0.52], [0.3, -0.25, -0.52],
+        [0.46, 0.35, 0], [0.23, 0.35, 0.4], [-0.23, 0.35, 0.4],
+        [-0.46, 0.35, 0], [-0.23, 0.35, -0.4], [0.23, 0.35, -0.4], [0, 1.4, 0]
+      ];
+      const FACES = [];
+      for (let i = 0; i < 6; i++) {
+        const n = (i + 1) % 6;
+        FACES.push([0, 1 + i, 1 + n], [1 + i, 7 + i, 7 + n, 1 + n], [13, 7 + n, 7 + i]);
+      }
+
+      const crystals = Array.from({ length: 8 }, () => ({
+        x: Math.random(), y: Math.random(),
+        s: 9 + Math.random() * 14,
+        vy: 0.00018 + Math.random() * 0.0002,
+        rx: Math.random() * 6, ry: Math.random() * 6, rz: Math.random() * 6,
+        vrx: (Math.random() - 0.5) * 0.012, vry: (Math.random() - 0.5) * 0.015,
+        hue: Math.random() < 0.65 ? 328 : 275, alpha: 0.35 + Math.random() * 0.25
+      }));
+
+      const petals = Array.from({ length: 28 }, () => ({
+        x: Math.random(), y: Math.random(),
+        s: 5 + Math.random() * 8,
+        vx: -0.00015 - Math.random() * 0.0002,
+        vy: 0.00025 + Math.random() * 0.00032,
+        a: Math.random() * 6, spin: (Math.random() - 0.5) * 0.03,
+        tumble: Math.random() * 6, phase: Math.random() * 6,
+        tint: Math.random() < 0.6 ? "#ffb7d9" : "#ffd9ec"
+      }));
+
+      let last = performance.now();
+      function loop(now) {
+        const dt = Math.min(48, now - last);
+        last = now;
+        const t = now * 0.001;
+
+        smx += (mx - smx) * 0.06;
+        smy += (my - smy) * 0.06;
+        bgFrame.style.transform = `scale(1.04) translate3d(${(-smx * 10).toFixed(1)}px, ${(-smy * 8).toFixed(1)}px, 0)`;
+        if (window.innerWidth > 820) {
+          gateWrap.style.transform = `translate3d(${(smx * 8).toFixed(1)}px, calc(-50% + ${(smy * 6).toFixed(1)}px), 16px) rotateX(${(-smy * 3.5).toFixed(2)}deg) rotateY(${(smx * 4.5).toFixed(2)}deg)`;
         }
 
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2 + 0.4;
-                this.speedX = Math.random() * 0.4 - 0.2;
-                this.speedY = Math.random() * 0.4 - 0.2;
-                const palette = ['#d4af37', '#ffffff', '#ff1493', '#ffd700'];
-                this.color = palette[Math.floor(Math.random() * palette.length)];
-            }
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-                if (this.x > canvas.width) this.x = 0;
-                else if (this.x < 0) this.x = canvas.width;
-                if (this.y > canvas.height) this.y = 0;
-                else if (this.y < 0) this.y = canvas.height;
-            }
-            draw() {
-                ctx.fillStyle = this.color;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
+        ctx.clearRect(0, 0, w, h);
+
+        for (const c of crystals) {
+          c.y += c.vy * dt;
+          c.rx += c.vrx * (dt / 16);
+          c.ry += c.vry * (dt / 16);
+          if (c.y > 1.15) { c.y = -0.15; c.x = Math.random(); }
+
+          const cx = c.x * w + smx * 18 * dpr;
+          const cy = c.y * h + smy * 18 * dpr;
+          const sc = c.s * dpr;
+          const cosX = Math.cos(c.rx), sinX = Math.sin(c.rx);
+          const cosY = Math.cos(c.ry), sinY = Math.sin(c.ry);
+
+          const pts = VERTS.map(([vx, vy, vz]) => {
+            const y1 = vy * cosX - vz * sinX, z1 = vy * sinX + vz * cosX;
+            const x2 = vx * cosY + z1 * sinY, z2 = -vx * sinY + z1 * cosY;
+            const p = 4.2 / (4.2 - z2);
+            return { x: cx + x2 * sc * p, y: cy + y1 * sc * p, z: z2 };
+          });
+
+          ctx.save();
+          for (const f of FACES) {
+            ctx.beginPath();
+            f.forEach((idx, i) => i === 0 ? ctx.moveTo(pts[idx].x, pts[idx].y) : ctx.lineTo(pts[idx].x, pts[idx].y));
+            ctx.closePath();
+            ctx.fillStyle = `hsla(${c.hue}, 82%, 68%, ${c.alpha * 0.45})`;
+            ctx.fill();
+            ctx.strokeStyle = `hsla(${c.hue}, 100%, 92%, ${c.alpha * 0.7})`;
+            ctx.lineWidth = 0.8 * dpr;
+            ctx.stroke();
+          }
+          ctx.restore();
         }
 
-        function createParticles() {
-            particles = [];
-            for (let i = 0; i < 120; i++) {
-                particles.push(new Particle());
-            }
+        for (const p of petals) {
+          p.x += (p.vx + Math.sin(t + p.phase) * 0.00015) * dt;
+          p.y += p.vy * dt;
+          p.a += p.spin * (dt / 16);
+          p.tumble += 0.025 * (dt / 16);
+          if (p.y > 1.12 || p.x < -0.12) { p.y = -0.08; p.x = Math.random() * 1.1; }
+
+          const px = p.x * w + smx * 14 * dpr;
+          const py = p.y * h + smy * 14 * dpr;
+          const s = p.s * dpr;
+
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(p.a);
+          ctx.scale(1, 0.45 + 0.55 * Math.abs(Math.cos(p.tumble)));
+          ctx.globalAlpha = 0.72;
+          ctx.fillStyle = p.tint;
+          ctx.beginPath();
+          ctx.moveTo(0, s * 0.9);
+          ctx.bezierCurveTo(-s * 0.9, s * 0.35, -s * 0.85, -s * 0.75, -s * 0.18, -s * 0.92);
+          ctx.lineTo(0, -s * 0.68);
+          ctx.lineTo(s * 0.18, -s * 0.92);
+          ctx.bezierCurveTo(s * 0.85, -s * 0.75, s * 0.9, s * 0.35, 0, s * 0.9);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
         }
 
-        function loopParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => { p.update(); p.draw(); });
-            requestAnimationFrame(loopParticles);
-        }
+        requestAnimationFrame(loop);
+      }
 
-        window.addEventListener('resize', () => { initCanvas(); createParticles(); });
-        initCanvas(); createParticles(); loopParticles();
-
-        // --- Mouse Trailing Effect ---
-        document.addEventListener('mousemove', (e) => {
-            if (Math.random() < 0.15) { 
-                const sparkle = document.createElement('div');
-                sparkle.className = 'cursor-sparkle';
-                sparkle.style.left = e.clientX + 'px';
-                sparkle.style.top = e.clientY + 'px';
-                const colArray = ['#d4af37', '#ffffff', '#ff1493'];
-                sparkle.style.backgroundColor = colArray[Math.floor(Math.random() * colArray.length)];
-                document.body.appendChild(sparkle);
-                setTimeout(() => sparkle.remove(), 700);
-            }
-        });
-
-        // --- Core Entry Gate Validation & Target Redirects ---
-        function validateGate() {
-            const inputField = document.getElementById('portal-password');
-            const errorElement = document.getElementById('error-msg');
-            const mainCard = document.getElementById('auth-card');
-            const overlayLoader = document.getElementById('loader');
-            const cleanPassword = inputField.value.trim().toLowerCase();
-
-            if (cleanPassword === "azeemkinoor") {
-                // Set authenticated local state
-                sessionStorage.setItem("accessGranted", "true");
-                
-                // Animate login card container away smoothly
-                mainCard.style.transition = "all 0.5s ease-in-out";
-                mainCard.style.opacity = "0";
-                mainCard.style.transform = "scale(0.95) translateY(-15px)";
-                
-                // Call processing overlay viewport safely
-                setTimeout(() => {
-                    overlayLoader.style.display = 'flex';
-                    setTimeout(() => { overlayLoader.style.opacity = '1'; }, 50);
-                }, 350);
-                
-                // Fire relocation command directly to custom destination dashboard
-                setTimeout(() => {
-                    document.body.style.transition = "opacity 0.6s ease";
-                    document.body.style.opacity = "0";
-                    setTimeout(() => {
-                        window.location.replace("welcome.html"); 
-                    }, 600);
-                }, 3500);
-
-            } else {
-                // Input evaluation rejected feedback loop
-                mainCard.classList.add('shake-error');
-                errorElement.innerText = "kon ho tum stranger😡";
-                errorElement.style.opacity = "1";
-                errorElement.style.height = "auto";
-                
-                setTimeout(() => { mainCard.classList.remove('shake-error'); }, 450);
-                inputField.select();
-                
-                inputField.addEventListener('input', () => {
-                    errorElement.style.opacity = "0";
-                    errorElement.style.height = "0px";
-                }, { once: true });
-            }
-        }
-
-        // Catch Return submission events natively
-        document.getElementById('portal-password').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') validateGate();
-        });
-    </script>
+      requestAnimationFrame(loop);
+    })();
+  </script>
 </body>
 </html>
