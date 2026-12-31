@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070514" />
+  <title>Noor ❤️ Azeem — Midnight Blossoms</title>
+  <script>
+    if (sessionStorage.getItem("accessGranted") !== "true") {
+      window.location.replace("index.html");
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@200;300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Smooth luxury opening veil -->
+  <div id="openingCurtain" class="opening-curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <span class="curtain-diamond">◆</span>
+      <p class="curtain-title">Noor &amp; Azeem</p>
+      <div class="curtain-line">
+        <span id="loaderProgress" class="curtain-line-fill"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed 3D Viewport Stage -->
+  <div class="stage" aria-hidden="false">
+    <!-- Layer 1: Smooth cross-faded 158-frame Tokyo Tower 3D sequence -->
+    <canvas id="sequenceCanvas" class="stage-canvas"></canvas>
+
+    <!-- Layer 2: Back-depth falling cherry blossoms & distant 3D crystals -->
+    <canvas id="depthBackCanvas" class="fx-canvas fx-back"></canvas>
+
+    <!-- Layer 3: Floating banner-free 3D editorial typography & links -->
+    <div id="sceneOverlay" class="scene-overlay">
+      <!-- Top minimal floating header (no bar/banner) -->
+      <header class="top-float">
+        <span class="brand-mark">
+          <span class="crystal-gem">◈</span>
+          <span class="brand-text">AZEEM KI NOOR</span>
+        </span>
+
+        <button
+          id="soundToggle"
+          class="sound-toggle"
+          type="button"
+          aria-label="Toggle ambient music"
+          title="Ambient Midnight Chimes"
+        >
+          <span class="sound-dot"></span>
+          <span id="soundLabel">Sound Off</span>
+        </button>
+      </header>
+
+      <!-- SCENE 1: Opening Shot (Side slim luxury text, left) -->
+      <section id="scene1" class="story-layer scene-left is-active" aria-label="Opening">
+        <div class="story-3d-wrap">
+          <p class="kicker">
+            <span class="kicker-gem">✦</span>
+            <span>MIDNIGHT IN TOKYO • FOR NOOR</span>
+          </p>
+          <h1 class="hero-title">
+            Azeem Ki
+            <span class="title-script">Noor</span>
+          </h1>
+          <div class="hairline"></div>
+          <p class="slim-copy">
+            Under glowing cherry blossoms and crystal moonlight,<br />
+            every floating petal quietly carries your name.
+          </p>
+          <p class="whisper-copy">
+            Bas yun samjho… yeh choti si duniya sirf tumhare liye hai.
+          </p>
+          <button type="button" class="scroll-cue" data-scroll-target="0.46">
+            <span>Scroll gently to enter</span>
+            <span class="cue-arrow">↓</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SCENE 2: Tower Center Pause (Middle scroll dwell) -->
+      <section id="scene2" class="story-layer scene-center-side" aria-label="Tower Heart">
+        <div class="story-3d-wrap">
+          <p class="kicker">
+            <span class="kicker-gem">✧</span>
+            <span>WHERE TIME PAUSES</span>
+          </p>
+          <h2 class="scene-title">
+            A Thousand Lights,<br />
+            <span class="title-italic">One Heartbeat</span>
+          </h2>
+          <div class="hairline"></div>
+          <p class="slim-copy">
+            Out of every skyline and star in the night,<br />
+            my world always stops right where you shine.
+          </p>
+          <p class="whisper-copy">
+            Tumhari smile ka koi competition nahi… bas tumhe khud pata nahi.
+          </p>
+        </div>
+      </section>
+
+      <!-- SCENE 3: Finale — Tower centered, Welcome Note + Other Pages Links on side -->
+      <section id="scene3" class="story-layer scene-finale" aria-label="Welcome and Links">
+        <div class="story-3d-wrap finale-wrap">
+          <p class="kicker">
+            <span class="kicker-gem">♡</span>
+            <span>WELCOME TO OUR LITTLE WORLD</span>
+          </p>
+          <h2 class="finale-title">
+            Welcome, <span class="title-script">Noor</span>
+          </h2>
+          <p class="slim-copy finale-note">
+            Ek choti si jagah jahan hamari memories, songs, jokes<br />
+            aur dil ki har baat hamesha saath rehti hai.
+          </p>
+
+          <div class="hairline"></div>
+
+          <nav class="links-list" aria-label="Our pages">
+            <a href="./couples%20pics%20pages/password.html" class="lux-link" style="--i: 0">
+              <span class="link-num">01</span>
+              <span class="link-crystal">◆</span>
+              <span class="link-main">Our Memories</span>
+              <span class="link-sub">Couples Pics</span>
+              <span class="link-arrow">→</span>
+            </a>
+
+            <a href="./music%20hub/password.html" class="lux-link" style="--i: 1">
+              <span class="link-num">02</span>
+              <span class="link-crystal">◆</span>
+              <span class="link-main">Music Hub</span>
+              <span class="link-sub">Kuch songs, kuch feelings</span>
+              <span class="link-arrow">→</span>
+            </a>
+
+            <a href="./jokes%20pages/if_you_are_sad.html" class="lux-link" style="--i: 2">
+              <span class="link-num">03</span>
+              <span class="link-crystal">◆</span>
+              <span class="link-main">Mood Fixer</span>
+              <span class="link-sub">Agar mood kharab ho to</span>
+              <span class="link-arrow">→</span>
+            </a>
+
+            <a
+              href="./alarm/alarm.html"
+              class="lux-link"
+              style="--i: 3"
+              onclick="sessionStorage.setItem('openedFromWelcome', 'true')"
+            >
+              <span class="link-num">04</span>
+              <span class="link-crystal">◆</span>
+              <span class="link-main">Tell Azeem I'm Online</span>
+              <span class="link-sub">Noor is waiting ♡</span>
+              <span class="link-arrow">→</span>
+            </a>
+
+            <a href="./Love%20mail/login_page.html" class="lux-link" style="--i: 4">
+              <span class="link-num">05</span>
+              <span class="link-crystal">◆</span>
+              <span class="link-main">Love Mail</span>
+              <span class="link-sub">Sirf ham dono ke liye</span>
+              <span class="link-arrow">→</span>
+            </a>
+
+            <a
+              href="https://drive.proton.me/u/6/yxvLz-P8KEwVEo1zdYYXtw/folder/O_PbC0a6uUkimvTTOB22DA"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="lux-link"
+              style="--i: 5"
+            >
+              <span class="link-num">06</span>
+              <span class="link-crystal">◆</span>
+              <span class="link-main">Our Private Cloud</span>
+              <span class="link-sub">Open Our Drive</span>
+              <span class="link-arrow">↗</span>
+            </a>
+          </nav>
+
+          <p class="finale-signature">
+            Noor <span class="sig-heart">♥</span> Azeem &nbsp;·&nbsp; Forever Our Little World
+          </p>
+        </div>
+      </section>
+
+      <!-- Minimal right-edge 3-chapter diamond progress rail -->
+      <aside class="chapter-rail" aria-label="Scene navigation">
+        <button type="button" class="rail-dot is-active" data-scroll-target="0" aria-label="Opening scene">
+          <span class="rail-label">Blossoms</span>
+        </button>
+        <button type="button" class="rail-dot" data-scroll-target="0.46" aria-label="Tower center scene">
+          <span class="rail-label">Moonlight</span>
+        </button>
+        <button type="button" class="rail-dot" data-scroll-target="0.96" aria-label="Welcome and links">
+          <span class="rail-label">Our World</span>
+        </button>
+      </aside>
+    </div>
+
+    <!-- Layer 4: Foreground bokeh falling sakura petals & crisp 3D crystals passing in front -->
+    <canvas id="depthFrontCanvas" class="fx-canvas fx-front"></canvas>
+  </div>
+
+  <!-- Virtual scroll runway driving the 158-frame cinematic journey -->
+  <div id="scrollRunway" class="scroll-runway" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
